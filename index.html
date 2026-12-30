@@ -9,13 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1f5c66;
-      --primary-soft: #eef5f6;
-      --sheet-border: #6c8b91;
-      --grid-border: #7c8d92;
+      --primary: #3b6e73;
+      --primary-soft: #e7f0ef;
+      --sheet-bg: #f6faf9;
+      --sheet-border: #6c8b8e;
+      --grid-border: #7c8d90;
       --ink: #111827;
       --muted: #4b5563;
-      --bg: #e9eff1;
+      --bg: #e6eceb;
     }
 
     * { box-sizing: border-box; }
@@ -40,7 +41,7 @@
       font-size: clamp(1.2rem, 3vw, 1.75rem);
     }
 
-    .topbar p { margin: 4px 0 0; font-size: 0.88rem; opacity: 0.92; }
+    .topbar p { margin: 4px 0 0; font-size: 0.88rem; opacity: 0.94; }
 
     .container {
       max-width: 1120px;
@@ -102,6 +103,11 @@
       font-size: 0.92rem;
       background: #fff;
       color: var(--ink);
+    }
+
+    input[type="file"] {
+      padding: 6px 8px;
+      font-size: 0.84rem;
     }
 
     .btn {
@@ -188,12 +194,33 @@
       margin-top: 2px;
     }
 
-    /* Exact Govt. Nazrul College PDF Transcript Style */
+    .sig-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .sig-preview-img {
+      max-height: 44px;
+      max-width: 150px;
+      object-fit: contain;
+      border: 1px dashed var(--sheet-border);
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Transcript Sheet */
     .transcript-sheet {
-      background: #ffffff;
+      background: var(--sheet-bg);
       border: 2px solid var(--sheet-border);
       padding: 20px 22px;
       color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .t-head-center {
@@ -249,6 +276,7 @@
       font-size: 0.86rem;
       line-height: 1.35;
       vertical-align: top;
+      background: transparent;
     }
 
     .student-info-table td.lbl {
@@ -305,7 +333,7 @@
     }
 
     .add-sub-banner td {
-      background: #f8fafc !important;
+      background: var(--primary-soft) !important;
       font-weight: 600;
       text-align: left !important;
       padding-left: 10px !important;
@@ -318,16 +346,24 @@
     }
 
     .t-sign-section {
-      margin-top: 56px;
+      margin-top: 26px;
       display: flex;
       justify-content: flex-end;
     }
 
     .t-sign-block {
-      width: 220px;
+      width: 230px;
       text-align: center;
       font-size: 0.86rem;
       line-height: 1.35;
+    }
+
+    .t-sig-img {
+      max-height: 46px;
+      max-width: 170px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 4px;
     }
 
     .t-sign-line {
@@ -337,8 +373,15 @@
 
     .t-dates-row {
       margin-top: 14px;
-      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
       color: var(--ink);
+      border-top: 1px dashed var(--grid-border);
+      padding-top: 8px;
     }
 
     @media (max-width: 760px) {
@@ -353,6 +396,7 @@
       .container { max-width: 100%; margin: 0; padding: 0; }
       .table-wrap { overflow: visible !important; margin-top: 0; }
       .transcript-sheet {
+        background: var(--sheet-bg) !important;
         border: 1.5px solid var(--sheet-border);
         padding: 14px 16px;
         page-break-inside: avoid;
@@ -366,7 +410,8 @@
       .scale-table th, .scale-table td { font-size: 0.67rem; padding: 1.5px 4px; }
       .marks-sheet-table th { font-size: 0.69rem; padding: 4px 4px; }
       .marks-sheet-table td { font-size: 0.74rem; padding: 4px 5px; }
-      .t-sign-section { margin-top: 40px; }
+      .t-sign-section { margin-top: 20px; }
+      .t-dates-row { display: flex !important; justify-content: space-between !important; }
     }
   </style>
 </head>
@@ -534,6 +579,18 @@
             <label for="aPubDate">Publication Date (Optional)</label>
             <input type="date" id="aPubDate" />
           </div>
+          <div>
+            <label for="aSignTitle">Signature Designation (Optional)</label>
+            <input type="text" id="aSignTitle" placeholder="e.g. Head Teacher / Head of Department" />
+          </div>
+          <div>
+            <label for="aSignatureFile">Head Signature Image (Optional)</label>
+            <input type="file" id="aSignatureFile" accept="image/*" onchange="handleSignatureUpload(event)" />
+            <div class="sig-preview-wrap">
+              <img id="sigPreviewImg" class="sig-preview-img hidden" alt="Signature preview" />
+              <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:0.76rem;" onclick="clearSignature()">Clear Sign</button>
+            </div>
+          </div>
         </div>
 
         <h3 style="margin:18px 0 6px; color:var(--primary);">Subjects &amp; Marks (Auto Total: CQ + MCQ + Practical)</h3>
@@ -622,6 +679,51 @@
       "Bangla", "English", "Information & Communication Technology",
       "Physics", "Chemistry", "Biology"
     ];
+
+    const SIG_STORAGE_KEY = "dphs_head_signature_data_url";
+    let currentSignatureDataUrl = localStorage.getItem(SIG_STORAGE_KEY) || "";
+
+    function applySignaturePreview() {
+      const img = document.getElementById("sigPreviewImg");
+      if (currentSignatureDataUrl) {
+        img.src = currentSignatureDataUrl;
+        img.classList.remove("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+      }
+    }
+
+    window.handleSignatureUpload = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const maxW = 320;
+          const maxH = 100;
+          const scale = Math.min(maxW / tempImg.width, maxH / tempImg.height, 1);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(tempImg.width * scale));
+          canvas.height = Math.max(1, Math.round(tempImg.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+          currentSignatureDataUrl = canvas.toDataURL("image/png", 0.9);
+          try { localStorage.setItem(SIG_STORAGE_KEY, currentSignatureDataUrl); } catch (_) {}
+          applySignaturePreview();
+        };
+        tempImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearSignature = function() {
+      currentSignatureDataUrl = "";
+      localStorage.removeItem(SIG_STORAGE_KEY);
+      document.getElementById("aSignatureFile").value = "";
+      applySignaturePreview();
+    };
 
     window.populateGroupOptions = function(prefix, selectedValue = "") {
       const cls = document.getElementById(`${prefix}Class`).value;
@@ -751,6 +853,7 @@
       document.getElementById("loginCard").classList.toggle("hidden", loggedIn);
       document.getElementById("panelCard").classList.toggle("hidden", !loggedIn);
       if (loggedIn) {
+        applySignaturePreview();
         if (!document.getElementById("subjectsBody").children.length) resetSubjectRows();
         loadRecords();
       }
@@ -769,6 +872,7 @@
       const father = document.getElementById("aFather").value.trim();
       const mother = document.getElementById("aMother").value.trim();
       const pubDate = document.getElementById("aPubDate").value.trim();
+      const signTitle = document.getElementById("aSignTitle").value.trim() || "Head Teacher";
       const status = document.getElementById("adminStatus");
 
       if (!session || !examType || !cls || !group || !roll || !name) {
@@ -815,7 +919,9 @@
       const docId = normalizeKey(session, examType, cls, group, roll);
       const payload = {
         estYear, session, examType, className: cls, group, roll, regNo,
-        name, dob, father, mother, pubDate, subjects,
+        name, dob, father, mother, pubDate, signTitle,
+        signatureDataUrl: currentSignatureDataUrl || "",
+        subjects,
         grandTotal,
         gpaWithoutAdd: gpaWithoutAdd.toFixed(2),
         gpaFinal,
@@ -884,6 +990,13 @@
       document.getElementById("aFather").value = r.father || "";
       document.getElementById("aMother").value = r.mother || "";
       document.getElementById("aPubDate").value = r.pubDate || "";
+      document.getElementById("aSignTitle").value = r.signTitle || "";
+
+      if (r.signatureDataUrl) {
+        currentSignatureDataUrl = r.signatureDataUrl;
+        try { localStorage.setItem(SIG_STORAGE_KEY, currentSignatureDataUrl); } catch (_) {}
+      }
+      applySignaturePreview();
 
       const body = document.getElementById("subjectsBody");
       body.innerHTML = "";
@@ -1015,11 +1128,13 @@
 
       const downloadDate = new Date().toISOString().slice(0, 10);
       const estLine = r.estYear ? ` (${r.estYear})` : "";
+      const sigSrc = r.signatureDataUrl || currentSignatureDataUrl || "";
+      const sigTitle = r.signTitle || "Head Teacher";
 
       document.getElementById("transcriptSheet").innerHTML = `
         <div class="t-head-center">
           <h2 class="t-school-name">Dawsa Pirganj High School${estLine}</h2>
-          <p class="t-school-addr">Phulbaria, Mymensingh</p>
+          <p class="t-school-addr">Fulbaria, Mymensingh</p>
           <div class="t-doc-title">Academic Transcript</div>
           <div class="t-exam-sub">${r.examType || ""} ${r.session || ""}</div>
         </div>
@@ -1081,14 +1196,16 @@
 
         <div class="t-sign-section">
           <div class="t-sign-block">
+            ${sigSrc ? `<img src="${sigSrc}" class="t-sig-img" alt="Signature" />` : ""}
             <div class="t-sign-line"></div>
-            <div><strong>Head Teacher</strong></div>
+            <div><strong>${sigTitle}</strong></div>
             <div>Dawsa Pirganj High School</div>
           </div>
         </div>
 
         <div class="t-dates-row">
-          Publication Date of Result: ${r.pubDate || "N/A"}, Download Date: ${downloadDate}
+          <div>Publication Date of Result: <strong>${r.pubDate || "N/A"}</strong></div>
+          <div>Download Date: <strong>${downloadDate}</strong></div>
         </div>
       `;
 
