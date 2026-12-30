@@ -44,7 +44,7 @@
     .topbar p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
 
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 22px auto 48px;
       padding: 0 14px;
     }
@@ -100,7 +100,7 @@
       padding: 10px 12px;
       border: 1px solid #94a3b8;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: #fff;
       color: var(--ink);
     }
@@ -108,10 +108,11 @@
     .btn {
       border: none;
       border-radius: 8px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
     }
 
     .btn-primary { background: var(--teal-dark); color: #fff; }
@@ -129,6 +130,18 @@
       gap: 10px;
       flex-wrap: wrap;
       margin-top: 14px;
+      align-items: center;
+    }
+
+    .live-summary {
+      margin-left: auto;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid #7dd3fc;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
     .status { margin-top: 12px; font-size: 0.92rem; font-weight: 600; }
@@ -158,6 +171,24 @@
     .text-left { text-align: left !important; }
     .table-wrap { overflow-x: auto; margin-top: 10px; }
 
+    .sub-total-pill {
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: #f0fdfa;
+      border-radius: 6px;
+      padding: 4px 8px;
+      display: inline-block;
+      min-width: 44px;
+    }
+
+    .sub-grade-hint {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Transcript Design */
     .transcript-sheet {
       background: #ffffff;
       border: 2px solid var(--teal-dark);
@@ -261,6 +292,7 @@
 
     @media (max-width: 760px) {
       .t-top-grid { grid-template-columns: 1fr; }
+      .live-summary { margin-left: 0; width: 100%; text-align: center; }
     }
 
     @media print {
@@ -290,8 +322,19 @@
         <h2 style="margin-top:0; color:var(--teal-dark);">Search Academic Transcript</h2>
         <div class="grid">
           <div>
-            <label for="sSession">Session / Exam *</label>
-            <input type="text" id="sSession" placeholder="e.g. 2026 or Test 2026" />
+            <label for="sSession">Session / Year *</label>
+            <input type="text" id="sSession" placeholder="e.g. 2026" />
+          </div>
+          <div>
+            <label for="sExamType">Examination Type *</label>
+            <select id="sExamType">
+              <option value="">Select Exam Type</option>
+              <option value="Monthly Exam">Monthly Exam</option>
+              <option value="Half Yearly Exam">Half Yearly Exam</option>
+              <option value="Annual Exam">Annual Exam</option>
+              <option value="Pre-Test Exam">Pre-Test Exam</option>
+              <option value="Test Exam">Test Exam</option>
+            </select>
           </div>
           <div>
             <label for="sClass">Class *</label>
@@ -362,12 +405,19 @@
 
         <div class="grid" style="margin-top:14px;">
           <div>
-            <label for="aSession">Session / Exam *</label>
+            <label for="aSession">Session / Year *</label>
             <input type="text" id="aSession" placeholder="e.g. 2026" />
           </div>
           <div>
-            <label for="aExam">Examination Title</label>
-            <input type="text" id="aExam" placeholder="e.g. Annual Examination 2026" />
+            <label for="aExamType">Examination Type *</label>
+            <select id="aExamType">
+              <option value="">Select Exam Type</option>
+              <option value="Monthly Exam">Monthly Exam</option>
+              <option value="Half Yearly Exam">Half Yearly Exam</option>
+              <option value="Annual Exam">Annual Exam</option>
+              <option value="Pre-Test Exam">Pre-Test Exam</option>
+              <option value="Test Exam">Test Exam</option>
+            </select>
           </div>
           <div>
             <label for="aClass">Class *</label>
@@ -399,20 +449,24 @@
             <input type="text" id="aName" placeholder="Full Name" />
           </div>
           <div>
-            <label for="aFather">Father's Name</label>
-            <input type="text" id="aFather" placeholder="Father's Name" />
+            <label for="aDob">Date of Birth (Optional)</label>
+            <input type="date" id="aDob" />
           </div>
           <div>
-            <label for="aMother">Mother's Name</label>
-            <input type="text" id="aMother" placeholder="Mother's Name" />
+            <label for="aFather">Father's Name (Optional)</label>
+            <input type="text" id="aFather" placeholder="Optional" />
           </div>
           <div>
-            <label for="aPubDate">Publication Date</label>
+            <label for="aMother">Mother's Name (Optional)</label>
+            <input type="text" id="aMother" placeholder="Optional" />
+          </div>
+          <div>
+            <label for="aPubDate">Publication Date (Optional)</label>
             <input type="date" id="aPubDate" />
           </div>
         </div>
 
-        <h3 style="margin:18px 0 6px; color:var(--teal-dark);">Subjects &amp; Marks (CQ + MCQ + Practical)</h3>
+        <h3 style="margin:18px 0 6px; color:var(--teal-dark);">Subjects &amp; Marks (Auto Total: CQ + MCQ + Practical)</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -422,17 +476,19 @@
                 <th>MCQ</th>
                 <th>Practical</th>
                 <th>Full Marks</th>
+                <th>Auto Total</th>
                 <th>4th / Additional</th>
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody id="subjectsBody"></tbody>
+            <tbody id="subjectsBody" oninput="recalcSubjectTotals()"></tbody>
           </table>
         </div>
 
         <div class="actions">
           <button class="btn btn-secondary" type="button" onclick="addSubjectRow()">+ Add Subject</button>
           <button class="btn btn-success" type="button" onclick="saveResult()">Save Result to Firestore</button>
+          <div class="live-summary" id="liveSummary">Grand Total: 0 | GPA: 0.00</div>
         </div>
         <div id="adminStatus" class="status"></div>
 
@@ -442,6 +498,7 @@
             <thead>
               <tr>
                 <th>Session</th>
+                <th>Exam Type</th>
                 <th>Class</th>
                 <th>Group</th>
                 <th>Roll</th>
@@ -521,9 +578,9 @@
       return { gp: 0.0, lg: "F" };
     }
 
-    function normalizeKey(session, cls, group, roll) {
+    function normalizeKey(session, examType, cls, group, roll) {
       const clean = (v) => String(v || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
-      return `${clean(session)}__${clean(cls)}__${clean(group)}__${clean(roll)}`;
+      return `${clean(session)}__${clean(examType)}__${clean(cls)}__${clean(group)}__${clean(roll)}`;
     }
 
     window.switchTab = function(tab) {
@@ -542,10 +599,51 @@
         <td><input type="number" class="sub-mcq" value="${mcq}" min="0" /></td>
         <td><input type="number" class="sub-prac" value="${prac}" min="0" /></td>
         <td><input type="number" class="sub-full" value="${full}" min="1" /></td>
+        <td>
+          <span class="sub-total-pill sub-auto-total">0</span>
+          <span class="sub-grade-hint sub-auto-grade">F (0.00)</span>
+        </td>
         <td style="text-align:center;"><input type="checkbox" class="sub-add" ${isAdd ? "checked" : ""} /></td>
-        <td><button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">Remove</button></td>
+        <td><button type="button" class="btn btn-danger" onclick="this.closest('tr').remove(); recalcSubjectTotals();">Del</button></td>
       `;
       document.getElementById("subjectsBody").appendChild(tr);
+      recalcSubjectTotals();
+    };
+
+    window.recalcSubjectTotals = function() {
+      let grandTotal = 0;
+      let mainGpSum = 0, mainCount = 0, addBonus = 0, hasFail = false;
+
+      document.querySelectorAll("#subjectsBody tr").forEach(tr => {
+        const subName = tr.querySelector(".sub-name").value.trim();
+        const cq = Number(tr.querySelector(".sub-cq").value || 0);
+        const mcq = Number(tr.querySelector(".sub-mcq").value || 0);
+        const prac = Number(tr.querySelector(".sub-prac").value || 0);
+        const full = Number(tr.querySelector(".sub-full").value || 100);
+        const isAdd = tr.querySelector(".sub-add").checked;
+
+        const total = cq + mcq + prac;
+        const { gp, lg } = calcGrade(total, full);
+
+        tr.querySelector(".sub-auto-total").textContent = total;
+        tr.querySelector(".sub-auto-grade").textContent = `${lg} (${gp.toFixed(2)})`;
+
+        if (!subName) return;
+        grandTotal += total;
+        if (isAdd) {
+          addBonus += Math.max(0, gp - 2);
+        } else {
+          mainCount += 1;
+          mainGpSum += gp;
+          if (gp === 0) hasFail = true;
+        }
+      });
+
+      const gpaFinal = (!mainCount || hasFail)
+        ? "0.00"
+        : Math.min(5.0, (mainGpSum + addBonus) / mainCount).toFixed(2);
+
+      document.getElementById("liveSummary").textContent = `Grand Total: ${grandTotal} | GPA: ${gpaFinal}`;
     };
 
     function resetSubjectRows() {
@@ -585,19 +683,20 @@
 
     window.saveResult = async function() {
       const session = document.getElementById("aSession").value.trim();
-      const examTitle = document.getElementById("aExam").value.trim() || `Examination ${session}`;
+      const examType = document.getElementById("aExamType").value;
       const cls = document.getElementById("aClass").value;
       const group = document.getElementById("aGroup").value;
       const roll = document.getElementById("aRoll").value.trim();
       const regNo = document.getElementById("aReg").value.trim();
       const name = document.getElementById("aName").value.trim();
+      const dob = document.getElementById("aDob").value.trim();
       const father = document.getElementById("aFather").value.trim();
       const mother = document.getElementById("aMother").value.trim();
-      const pubDate = document.getElementById("aPubDate").value || new Date().toISOString().slice(0, 10);
+      const pubDate = document.getElementById("aPubDate").value.trim();
       const status = document.getElementById("adminStatus");
 
-      if (!session || !cls || !group || !roll || !name) {
-        status.textContent = "Session, Class, Group, Roll, and Name are required.";
+      if (!session || !examType || !cls || !group || !roll || !name) {
+        status.textContent = "Session, Examination Type, Class, Group, Roll, and Name are required.";
         status.className = "status err";
         return;
       }
@@ -628,7 +727,7 @@
       });
 
       if (!subjects.length || !mainCount) {
-        status.textContent = "Please add at least one main subject with marks.";
+        status.textContent = "Please add at least one main subject.";
         status.className = "status err";
         return;
       }
@@ -637,10 +736,10 @@
       const gpaFinal = hasFail ? "0.00" : Math.min(5.0, (mainGpSum + addBonus) / mainCount).toFixed(2);
       const resultStatus = hasFail ? "Fail" : "Pass";
 
-      const docId = normalizeKey(session, cls, group, roll);
+      const docId = normalizeKey(session, examType, cls, group, roll);
       const payload = {
-        session, examTitle, className: cls, group, roll, regNo,
-        name, father, mother, pubDate, subjects,
+        session, examType, className: cls, group, roll, regNo,
+        name, dob, father, mother, pubDate, subjects,
         grandTotal,
         gpaWithoutAdd: gpaWithoutAdd.toFixed(2),
         gpaFinal,
@@ -663,14 +762,14 @@
 
     async function loadRecords() {
       const body = document.getElementById("recordsBody");
-      body.innerHTML = "<tr><td colspan='9'>Loading...</td></tr>";
+      body.innerHTML = "<tr><td colspan='10'>Loading...</td></tr>";
       const snap = await getDocs(colRef);
       const rows = [];
       snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
       rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
       if (!rows.length) {
-        body.innerHTML = "<tr><td colspan='9'>No records found.</td></tr>";
+        body.innerHTML = "<tr><td colspan='10'>No records found.</td></tr>";
         return;
       }
 
@@ -678,16 +777,17 @@
       body.innerHTML = rows.map(r => `
         <tr>
           <td>${r.session || ""}</td>
+          <td>${r.examType || "-"}</td>
           <td>${r.className || ""}</td>
           <td>${r.group || ""}</td>
           <td>${r.roll || ""}</td>
           <td>${r.regNo || "-"}</td>
           <td class="text-left">${r.name || ""}</td>
-          <td>${r.grandTotal ?? ""}</td>
-          <td>${r.gpaFinal ?? ""}</td>
+          <td>${r.grandTotal ?? 0}</td>
+          <td>${r.gpaFinal ?? "0.00"}</td>
           <td>
             <button class="btn btn-outline" onclick='editRecord("${r.id}")'>Edit</button>
-            <button class="btn btn-danger" onclick='deleteRecord("${r.id}")'>Delete</button>
+            <button class="btn btn-danger" onclick='deleteRecord("${r.id}")'>Del</button>
           </td>
         </tr>
       `).join("");
@@ -697,12 +797,13 @@
       const r = window.__recordsMap?.[id];
       if (!r) return;
       document.getElementById("aSession").value = r.session || "";
-      document.getElementById("aExam").value = r.examTitle || "";
+      document.getElementById("aExamType").value = r.examType || "";
       document.getElementById("aClass").value = r.className || "";
       populateGroupOptions("a", r.group || "");
       document.getElementById("aRoll").value = r.roll || "";
       document.getElementById("aReg").value = r.regNo || "";
       document.getElementById("aName").value = r.name || "";
+      document.getElementById("aDob").value = r.dob || "";
       document.getElementById("aFather").value = r.father || "";
       document.getElementById("aMother").value = r.mother || "";
       document.getElementById("aPubDate").value = r.pubDate || "";
@@ -710,6 +811,7 @@
       const body = document.getElementById("subjectsBody");
       body.innerHTML = "";
       (r.subjects || []).forEach(s => addSubjectRow(s.name, s.cq, s.mcq, s.prac, s.full, s.isAdd));
+      recalcSubjectTotals();
       window.scrollTo({ top: document.getElementById("panelCard").offsetTop - 20, behavior: "smooth" });
     };
 
@@ -720,7 +822,7 @@
     };
 
     window.resetSearch = function() {
-      ["sSession", "sClass", "sGroup", "sRoll", "sReg"].forEach(id => {
+      ["sSession", "sExamType", "sClass", "sGroup", "sRoll", "sReg"].forEach(id => {
         document.getElementById(id).value = "";
       });
       populateGroupOptions("s");
@@ -730,14 +832,15 @@
 
     window.searchResult = async function() {
       const session = document.getElementById("sSession").value.trim();
+      const examType = document.getElementById("sExamType").value;
       const cls = document.getElementById("sClass").value;
       const group = document.getElementById("sGroup").value;
       const roll = document.getElementById("sRoll").value.trim();
       const regNo = document.getElementById("sReg").value.trim();
       const status = document.getElementById("searchStatus");
 
-      if (!session || !cls || !group || !roll) {
-        status.textContent = "Please select Session, Class, Group, and Roll No.";
+      if (!session || !examType || !cls || !group || !roll) {
+        status.textContent = "Please select Session, Examination Type, Class, Group, and Roll No.";
         status.className = "status err";
         return;
       }
@@ -748,6 +851,7 @@
       const q = query(
         colRef,
         where("session", "==", session),
+        where("examType", "==", examType),
         where("className", "==", cls),
         where("group", "==", group),
         where("roll", "==", roll)
@@ -813,15 +917,17 @@
       document.getElementById("transcriptSheet").innerHTML = `
         <div class="t-banner">
           <h2>Dawsa Pirganj High School</h2>
-          <p>Academic Transcript — ${r.examTitle || r.session || ""}</p>
+          <p>Academic Transcript — ${r.examType || ""} (${r.session || ""})</p>
         </div>
 
         <div class="t-top-grid">
           <table class="info-table">
             <tr><td>Name of the Student</td><td>: <strong>${r.name || "-"}</strong></td></tr>
-            <tr><td>Father's Name</td><td>: ${r.father || "-"}</td></tr>
-            <tr><td>Mother's Name</td><td>: ${r.mother || "-"}</td></tr>
+            <tr><td>Date of Birth</td><td>: ${r.dob || "N/A"}</td></tr>
+            <tr><td>Father's Name</td><td>: ${r.father || "N/A"}</td></tr>
+            <tr><td>Mother's Name</td><td>: ${r.mother || "N/A"}</td></tr>
             <tr><td>Class &amp; Session</td><td>: ${r.className || "-"} (${r.session || "-"})</td></tr>
+            <tr><td>Examination Type</td><td>: ${r.examType || "-"}</td></tr>
             <tr><td>Roll No</td><td>: ${r.roll || "-"}</td></tr>
             <tr><td>Registration No</td><td>: ${r.regNo || "N/A"}</td></tr>
             <tr><td>Group</td><td>: ${r.group || "-"}</td></tr>
@@ -874,7 +980,7 @@
         </div>
 
         <div class="t-footer-meta">
-          <div>Publication Date of Result: <strong>${r.pubDate || "-"}</strong></div>
+          <div>Publication Date of Result: <strong>${r.pubDate || "N/A"}</strong></div>
           <div>Download Date: <strong>${downloadDate}</strong></div>
         </div>
 
