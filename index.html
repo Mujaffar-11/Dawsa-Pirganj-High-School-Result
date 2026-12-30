@@ -44,29 +44,29 @@
     .topbar p { margin: 4px 0 0; font-size: 0.88rem; opacity: 0.94; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 20px auto 48px;
       padding: 0 14px;
     }
 
-    .nav-tabs {
+    .nav-tabs, .sub-tabs {
       display: flex;
       gap: 10px;
       margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
-    .tab-btn {
+    .tab-btn, .sub-tab-btn {
       border: 1px solid #cbd5e1;
       background: #fff;
       color: var(--ink);
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .tab-btn.active {
+    .tab-btn.active, .sub-tab-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
@@ -103,6 +103,11 @@
       font-size: 0.92rem;
       background: #fff;
       color: var(--ink);
+    }
+
+    input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
     }
 
     input[type="file"] {
@@ -509,135 +514,224 @@
       </div>
 
       <div class="card hidden" id="panelCard">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2 style="margin:0; color:var(--primary);">Add / Update Student Result</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="margin:0; color:var(--primary);">Admin Panel — Dawsa Pirganj High School</h2>
           <button class="btn btn-secondary" onclick="logoutAdmin()">Logout</button>
         </div>
 
-        <div class="grid" style="margin-top:14px;">
-          <div>
-            <label for="aEstYear">Established Year (Optional)</label>
-            <input type="text" id="aEstYear" placeholder="e.g. Est. 1968" />
-          </div>
-          <div>
-            <label for="aSession">Session / Year *</label>
-            <input type="text" id="aSession" placeholder="e.g. 2026" />
-          </div>
-          <div>
-            <label for="aExamType">Examination Type *</label>
-            <select id="aExamType">
-              <option value="">Select Exam Type</option>
-              <option value="Monthly Exam">Monthly Exam</option>
-              <option value="Half Yearly Exam">Half Yearly Exam</option>
-              <option value="Annual Exam">Annual Exam</option>
-              <option value="Pre-Test Exam">Pre-Test Exam</option>
-              <option value="Test Exam">Test Exam</option>
-            </select>
-          </div>
-          <div>
-            <label for="aClass">Class *</label>
-            <select id="aClass" onchange="populateGroupOptions('a')">
-              <option value="">Select Class</option>
-              <option value="Six">Six</option>
-              <option value="Seven">Seven</option>
-              <option value="Eight">Eight</option>
-              <option value="Nine">Nine</option>
-              <option value="Ten">Ten</option>
-            </select>
-          </div>
-          <div>
-            <label for="aGroup">Group *</label>
-            <select id="aGroup">
-              <option value="">Select Class First</option>
-            </select>
-          </div>
-          <div>
-            <label for="aRoll">Roll No *</label>
-            <input type="text" id="aRoll" placeholder="134" />
-          </div>
-          <div>
-            <label for="aReg">Registration No (Optional)</label>
-            <input type="text" id="aReg" placeholder="Optional" />
-          </div>
-          <div>
-            <label for="aName">Student Name *</label>
-            <input type="text" id="aName" placeholder="Full Name" />
-          </div>
-          <div>
-            <label for="aDob">Date of Birth (Optional)</label>
-            <input type="date" id="aDob" />
-          </div>
-          <div>
-            <label for="aFather">Father's Name (Optional)</label>
-            <input type="text" id="aFather" placeholder="Optional" />
-          </div>
-          <div>
-            <label for="aMother">Mother's Name (Optional)</label>
-            <input type="text" id="aMother" placeholder="Optional" />
-          </div>
-          <div>
-            <label for="aPubDate">Publication Date (Optional)</label>
-            <input type="date" id="aPubDate" />
-          </div>
-          <div>
-            <label for="aSignTitle">Signature Designation (Optional)</label>
-            <input type="text" id="aSignTitle" placeholder="e.g. Head Teacher / Head of Department" />
-          </div>
-          <div>
-            <label for="aSignatureFile">Head Signature Image (Optional)</label>
-            <input type="file" id="aSignatureFile" accept="image/*" onchange="handleSignatureUpload(event)" />
-            <div class="sig-preview-wrap">
-              <img id="sigPreviewImg" class="sig-preview-img hidden" alt="Signature preview" />
-              <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:0.76rem;" onclick="clearSignature()">Clear Sign</button>
+        <div class="sub-tabs">
+          <button class="sub-tab-btn active" id="subTabMarks" onclick="switchAdminSubTab('marks')">Marks Entry</button>
+          <button class="sub-tab-btn" id="subTabStudents" onclick="switchAdminSubTab('students')">Student Directory</button>
+        </div>
+
+        <!-- MARKS ENTRY -->
+        <div id="marksTabPanel">
+          <div class="grid">
+            <div>
+              <label for="aSession">Session / Year *</label>
+              <input type="text" id="aSession" placeholder="e.g. 2026" />
+            </div>
+            <div>
+              <label for="aExamType">Examination Type *</label>
+              <select id="aExamType">
+                <option value="">Select Exam Type</option>
+                <option value="Monthly Exam">Monthly Exam</option>
+                <option value="Half Yearly Exam">Half Yearly Exam</option>
+                <option value="Annual Exam">Annual Exam</option>
+                <option value="Pre-Test Exam">Pre-Test Exam</option>
+                <option value="Test Exam">Test Exam</option>
+              </select>
+            </div>
+            <div>
+              <label for="aClass">Class *</label>
+              <select id="aClass" onchange="populateGroupOptions('a'); refreshStudentPicker();">
+                <option value="">Select Class</option>
+                <option value="Six">Six</option>
+                <option value="Seven">Seven</option>
+                <option value="Eight">Eight</option>
+                <option value="Nine">Nine</option>
+                <option value="Ten">Ten</option>
+              </select>
+            </div>
+            <div>
+              <label for="aGroup">Group *</label>
+              <select id="aGroup" onchange="refreshStudentPicker();">
+                <option value="">Select Class First</option>
+              </select>
+            </div>
+            <div>
+              <label for="aStudentSelect">Select Stored Student (Auto-Fill)</label>
+              <select id="aStudentSelect" onchange="applySelectedStudent()">
+                <option value="">-- Choose Student or Type Roll --</option>
+              </select>
+            </div>
+            <div>
+              <label for="aRoll">Roll No *</label>
+              <input type="text" id="aRoll" placeholder="134" oninput="autofillStudentByRoll()" />
+            </div>
+            <div>
+              <label for="aName">Student Name *</label>
+              <input type="text" id="aName" placeholder="Full Name" />
+            </div>
+            <div>
+              <label for="aReg">Registration No (Optional)</label>
+              <input type="text" id="aReg" placeholder="Optional" />
+            </div>
+            <div>
+              <label for="aDob">Date of Birth (Optional)</label>
+              <input type="date" id="aDob" />
+            </div>
+            <div>
+              <label for="aFather">Father's Name (Optional)</label>
+              <input type="text" id="aFather" placeholder="Optional" />
+            </div>
+            <div>
+              <label for="aMother">Mother's Name (Optional)</label>
+              <input type="text" id="aMother" placeholder="Optional" />
+            </div>
+            <div>
+              <label for="aEstYear">Established Year (Optional)</label>
+              <input type="text" id="aEstYear" placeholder="e.g. Est. 1968" />
+            </div>
+            <div>
+              <label for="aPubDate">Publication Date (Optional)</label>
+              <input type="date" id="aPubDate" />
+            </div>
+            <div>
+              <label for="aSignTitle">Signature Designation (Optional)</label>
+              <input type="text" id="aSignTitle" placeholder="e.g. Head Teacher / Head of Department" />
+            </div>
+            <div>
+              <label for="aSignatureFile">Head Signature Image (Optional)</label>
+              <input type="file" id="aSignatureFile" accept="image/*" onchange="handleSignatureUpload(event)" />
+              <div class="sig-preview-wrap">
+                <img id="sigPreviewImg" class="sig-preview-img hidden" alt="Signature preview" />
+                <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:0.76rem;" onclick="clearSignature()">Clear Sign</button>
+              </div>
             </div>
           </div>
+
+          <h3 style="margin:18px 0 6px; color:var(--primary);">Subjects &amp; Marks (Auto Total: CQ + MCQ + Practical)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject Name</th>
+                  <th>CQ</th>
+                  <th>MCQ</th>
+                  <th>Practical</th>
+                  <th>Full Marks</th>
+                  <th>Auto Total</th>
+                  <th>4th / Additional</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="subjectsBody" oninput="recalcSubjectTotals()"></tbody>
+            </table>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" onclick="addSubjectRow()">+ Add Subject</button>
+            <button class="btn btn-success" type="button" onclick="saveResult()">Save Result to Firestore</button>
+            <button class="btn btn-outline" type="button" onclick="syncAllResultsFromDirectory()">Sync All Results from Directory</button>
+            <div class="live-summary" id="liveSummary">Grand Total: 0 | GPA: 0.00</div>
+          </div>
+          <div id="adminStatus" class="status"></div>
+
+          <h3 style="margin:26px 0 8px; color:var(--primary);">Saved Exam Results</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Exam Type</th>
+                  <th>Class</th>
+                  <th>Group</th>
+                  <th>Roll</th>
+                  <th>Reg No</th>
+                  <th>Name</th>
+                  <th>Total</th>
+                  <th>GPA</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <h3 style="margin:18px 0 6px; color:var(--primary);">Subjects &amp; Marks (Auto Total: CQ + MCQ + Practical)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Subject Name</th>
-                <th>CQ</th>
-                <th>MCQ</th>
-                <th>Practical</th>
-                <th>Full Marks</th>
-                <th>Auto Total</th>
-                <th>4th / Additional</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="subjectsBody" oninput="recalcSubjectTotals()"></tbody>
-          </table>
-        </div>
+        <!-- STUDENT DIRECTORY -->
+        <div id="studentsTabPanel" class="hidden">
+          <h3 style="margin-top:0; color:var(--primary);">Store Class-Wise Student Profiles (One Time)</h3>
+          <div class="grid">
+            <div>
+              <label for="stClass">Class *</label>
+              <select id="stClass" onchange="populateGroupOptions('st')">
+                <option value="">Select Class</option>
+                <option value="Six">Six</option>
+                <option value="Seven">Seven</option>
+                <option value="Eight">Eight</option>
+                <option value="Nine">Nine</option>
+                <option value="Ten">Ten</option>
+              </select>
+            </div>
+            <div>
+              <label for="stGroup">Group *</label>
+              <select id="stGroup">
+                <option value="">Select Class First</option>
+              </select>
+            </div>
+            <div>
+              <label for="stRoll">Roll No *</label>
+              <input type="text" id="stRoll" placeholder="e.g. 134" />
+            </div>
+            <div>
+              <label for="stName">Student Name *</label>
+              <input type="text" id="stName" placeholder="Full Name" />
+            </div>
+            <div>
+              <label for="stReg">Registration No (Optional)</label>
+              <input type="text" id="stReg" placeholder="Optional" />
+            </div>
+            <div>
+              <label for="stDob">Date of Birth (Optional)</label>
+              <input type="date" id="stDob" />
+            </div>
+            <div>
+              <label for="stFather">Father's Name (Optional)</label>
+              <input type="text" id="stFather" placeholder="Optional" />
+            </div>
+            <div>
+              <label for="stMother">Mother's Name (Optional)</label>
+              <input type="text" id="stMother" placeholder="Optional" />
+            </div>
+          </div>
 
-        <div class="actions">
-          <button class="btn btn-secondary" type="button" onclick="addSubjectRow()">+ Add Subject</button>
-          <button class="btn btn-success" type="button" onclick="saveResult()">Save Result to Firestore</button>
-          <div class="live-summary" id="liveSummary">Grand Total: 0 | GPA: 0.00</div>
-        </div>
-        <div id="adminStatus" class="status"></div>
+          <div class="actions">
+            <button class="btn btn-success" type="button" onclick="saveStudentProfile()">Save / Update Student</button>
+            <button class="btn btn-outline" type="button" onclick="clearStudentForm()">Clear</button>
+          </div>
+          <div id="studentStatus" class="status"></div>
 
-        <h3 style="margin:26px 0 8px; color:var(--primary);">Saved Records</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Session</th>
-                <th>Exam Type</th>
-                <th>Class</th>
-                <th>Group</th>
-                <th>Roll</th>
-                <th>Reg No</th>
-                <th>Name</th>
-                <th>Total</th>
-                <th>GPA</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="recordsBody"></tbody>
-          </table>
+          <h3 style="margin:24px 0 8px; color:var(--primary);">Stored Students</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Group</th>
+                  <th>Roll</th>
+                  <th>Name</th>
+                  <th>Reg No</th>
+                  <th>DOB</th>
+                  <th>Father</th>
+                  <th>Mother</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -665,7 +759,8 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const colRef = collection(db, "results");
+    const resultsCol = collection(db, "results");
+    const studentsCol = collection(db, "students");
 
     const GROUP_MAP = {
       Six: ["Group A", "Group B", "General"],
@@ -682,6 +777,7 @@
 
     const SIG_STORAGE_KEY = "dphs_head_signature_data_url";
     let currentSignatureDataUrl = localStorage.getItem(SIG_STORAGE_KEY) || "";
+    let studentsCache = [];
 
     function applySignaturePreview() {
       const img = document.getElementById("sigPreviewImg");
@@ -701,14 +797,11 @@
       reader.onload = () => {
         const tempImg = new Image();
         tempImg.onload = () => {
-          const maxW = 320;
-          const maxH = 100;
-          const scale = Math.min(maxW / tempImg.width, maxH / tempImg.height, 1);
+          const scale = Math.min(320 / tempImg.width, 100 / tempImg.height, 1);
           const canvas = document.createElement("canvas");
           canvas.width = Math.max(1, Math.round(tempImg.width * scale));
           canvas.height = Math.max(1, Math.round(tempImg.height * scale));
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+          canvas.getContext("2d").drawImage(tempImg, 0, 0, canvas.width, canvas.height);
           currentSignatureDataUrl = canvas.toDataURL("image/png", 0.9);
           try { localStorage.setItem(SIG_STORAGE_KEY, currentSignatureDataUrl); } catch (_) {}
           applySignaturePreview();
@@ -755,9 +848,16 @@
       return Number.isInteger(n) ? String(n) : n.toFixed(2);
     }
 
-    function normalizeKey(session, examType, cls, group, roll) {
-      const clean = (v) => String(v || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
-      return `${clean(session)}__${clean(examType)}__${clean(cls)}__${clean(group)}__${clean(roll)}`;
+    function cleanKey(v) {
+      return String(v || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    }
+
+    function studentKey(cls, group, roll) {
+      return `${cleanKey(cls)}__${cleanKey(group)}__${cleanKey(roll)}`;
+    }
+
+    function resultKey(session, examType, cls, group, roll) {
+      return `${cleanKey(session)}__${cleanKey(examType)}__${cleanKey(cls)}__${cleanKey(group)}__${cleanKey(roll)}`;
     }
 
     window.switchTab = function(tab) {
@@ -766,6 +866,14 @@
       document.getElementById("adminSection").classList.toggle("hidden", isSearch);
       document.getElementById("tabSearch").classList.toggle("active", isSearch);
       document.getElementById("tabAdmin").classList.toggle("active", !isSearch);
+    };
+
+    window.switchAdminSubTab = function(sub) {
+      const isMarks = sub === "marks";
+      document.getElementById("marksTabPanel").classList.toggle("hidden", !isMarks);
+      document.getElementById("studentsTabPanel").classList.toggle("hidden", isMarks);
+      document.getElementById("subTabMarks").classList.toggle("active", isMarks);
+      document.getElementById("subTabStudents").classList.toggle("active", !isMarks);
     };
 
     window.addSubjectRow = function(name = "", cq = 0, mcq = 0, prac = 0, full = 100, isAdd = false) {
@@ -855,10 +963,149 @@
       if (loggedIn) {
         applySignaturePreview();
         if (!document.getElementById("subjectsBody").children.length) resetSubjectRows();
+        loadStudents();
         loadRecords();
       }
     });
 
+    /* Student Directory */
+    window.saveStudentProfile = async function() {
+      const cls = document.getElementById("stClass").value;
+      const group = document.getElementById("stGroup").value;
+      const roll = document.getElementById("stRoll").value.trim();
+      const name = document.getElementById("stName").value.trim();
+      const regNo = document.getElementById("stReg").value.trim();
+      const dob = document.getElementById("stDob").value.trim();
+      const father = document.getElementById("stFather").value.trim();
+      const mother = document.getElementById("stMother").value.trim();
+      const status = document.getElementById("studentStatus");
+
+      if (!cls || !group || !roll || !name) {
+        status.textContent = "Class, Group, Roll No, and Name are required.";
+        status.className = "status err";
+        return;
+      }
+
+      const id = studentKey(cls, group, roll);
+      const profile = {
+        className: cls, group, roll, name, regNo, dob, father, mother,
+        updatedAt: Date.now()
+      };
+
+      try {
+        status.textContent = "Saving student...";
+        status.className = "status";
+        await setDoc(doc(db, "students", id), profile);
+        status.textContent = "Student saved in directory!";
+        status.className = "status ok";
+        await loadStudents();
+      } catch (e) {
+        status.textContent = e.message;
+        status.className = "status err";
+      }
+    };
+
+    window.clearStudentForm = function() {
+      ["stClass", "stGroup", "stRoll", "stName", "stReg", "stDob", "stFather", "stMother"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      populateGroupOptions("st");
+    };
+
+    async function loadStudents() {
+      const body = document.getElementById("studentsBody");
+      body.innerHTML = "<tr><td colspan='9'>Loading...</td></tr>";
+      const snap = await getDocs(studentsCol);
+      studentsCache = [];
+      snap.forEach(d => studentsCache.push({ id: d.id, ...d.data() }));
+      studentsCache.sort((a, b) => String(a.className).localeCompare(String(b.className)) || Number(a.roll) - Number(b.roll));
+
+      window.__studentsMap = Object.fromEntries(studentsCache.map(s => [s.id, s]));
+      refreshStudentPicker();
+
+      if (!studentsCache.length) {
+        body.innerHTML = "<tr><td colspan='9'>No students stored yet.</td></tr>";
+        return;
+      }
+
+      body.innerHTML = studentsCache.map(s => `
+        <tr>
+          <td>${s.className || ""}</td>
+          <td>${s.group || ""}</td>
+          <td>${s.roll || ""}</td>
+          <td class="text-left">${s.name || ""}</td>
+          <td>${s.regNo || "-"}</td>
+          <td>${s.dob || "-"}</td>
+          <td>${s.father || "-"}</td>
+          <td>${s.mother || "-"}</td>
+          <td>
+            <button class="btn btn-outline" onclick='editStudent("${s.id}")'>Edit</button>
+            <button class="btn btn-danger" onclick='deleteStudent("${s.id}")'>Del</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.editStudent = function(id) {
+      const s = window.__studentsMap?.[id];
+      if (!s) return;
+      document.getElementById("stClass").value = s.className || "";
+      populateGroupOptions("st", s.group || "");
+      document.getElementById("stRoll").value = s.roll || "";
+      document.getElementById("stName").value = s.name || "";
+      document.getElementById("stReg").value = s.regNo || "";
+      document.getElementById("stDob").value = s.dob || "";
+      document.getElementById("stFather").value = s.father || "";
+      document.getElementById("stMother").value = s.mother || "";
+      switchAdminSubTab("students");
+    };
+
+    window.deleteStudent = async function(id) {
+      if (!confirm("Remove this student from directory?")) return;
+      await deleteDoc(doc(db, "students", id));
+      loadStudents();
+    };
+
+    window.refreshStudentPicker = function() {
+      const cls = document.getElementById("aClass").value;
+      const group = document.getElementById("aGroup").value;
+      const sel = document.getElementById("aStudentSelect");
+      const filtered = studentsCache.filter(s =>
+        (!cls || s.className === cls) && (!group || s.group === group)
+      );
+      sel.innerHTML = `<option value="">-- Choose Student (${filtered.length}) --</option>` +
+        filtered.map(s => `<option value="${s.id}">Roll ${s.roll} — ${s.name} (${s.className})</option>`).join("");
+    };
+
+    window.applySelectedStudent = function() {
+      const id = document.getElementById("aStudentSelect").value;
+      const s = window.__studentsMap?.[id];
+      if (!s) return;
+      document.getElementById("aClass").value = s.className || "";
+      populateGroupOptions("a", s.group || "");
+      document.getElementById("aRoll").value = s.roll || "";
+      document.getElementById("aName").value = s.name || "";
+      document.getElementById("aReg").value = s.regNo || "";
+      document.getElementById("aDob").value = s.dob || "";
+      document.getElementById("aFather").value = s.father || "";
+      document.getElementById("aMother").value = s.mother || "";
+    };
+
+    window.autofillStudentByRoll = function() {
+      const cls = document.getElementById("aClass").value;
+      const group = document.getElementById("aGroup").value;
+      const roll = document.getElementById("aRoll").value.trim();
+      if (!cls || !group || !roll) return;
+      const s = window.__studentsMap?.[studentKey(cls, group, roll)];
+      if (!s) return;
+      document.getElementById("aName").value = s.name || "";
+      document.getElementById("aReg").value = s.regNo || "";
+      document.getElementById("aDob").value = s.dob || "";
+      document.getElementById("aFather").value = s.father || "";
+      document.getElementById("aMother").value = s.mother || "";
+    };
+
+    /* Results */
     window.saveResult = async function() {
       const estYear = document.getElementById("aEstYear").value.trim();
       const session = document.getElementById("aSession").value.trim();
@@ -916,10 +1163,12 @@
       const gpaFinal = hasFail ? "0.00" : Math.min(5.0, (mainGpSum + addBonus) / mainCount).toFixed(2);
       const resultStatus = hasFail ? "Fail" : "Pass";
 
-      const docId = normalizeKey(session, examType, cls, group, roll);
+      const stId = studentKey(cls, group, roll);
+      const docId = resultKey(session, examType, cls, group, roll);
+
       const payload = {
-        estYear, session, examType, className: cls, group, roll, regNo,
-        name, dob, father, mother, pubDate, signTitle,
+        studentId: stId, estYear, session, examType, className: cls, group, roll,
+        regNo, name, dob, father, mother, pubDate, signTitle,
         signatureDataUrl: currentSignatureDataUrl || "",
         subjects,
         grandTotal,
@@ -932,8 +1181,42 @@
       try {
         status.textContent = "Saving...";
         status.className = "status";
+        await setDoc(doc(db, "students", stId), {
+          className: cls, group, roll, name, regNo, dob, father, mother, updatedAt: Date.now()
+        }, { merge: true });
         await setDoc(doc(db, "results", docId), payload);
-        status.textContent = "Saved successfully!";
+        status.textContent = "Saved result & synced student profile!";
+        status.className = "status ok";
+        await loadStudents();
+        await loadRecords();
+      } catch (e) {
+        status.textContent = e.message;
+        status.className = "status err";
+      }
+    };
+
+    window.syncAllResultsFromDirectory = async function() {
+      const status = document.getElementById("adminStatus");
+      status.textContent = "Syncing results with student directory...";
+      status.className = "status";
+      try {
+        const snap = await getDocs(resultsCol);
+        let updated = 0;
+        for (const d of snap.docs) {
+          const r = d.data();
+          const st = window.__studentsMap?.[r.studentId || studentKey(r.className, r.group, r.roll)];
+          if (!st) continue;
+          await setDoc(doc(db, "results", d.id), {
+            name: st.name || r.name || "",
+            regNo: st.regNo || r.regNo || "",
+            dob: st.dob || r.dob || "",
+            father: st.father || r.father || "",
+            mother: st.mother || r.mother || "",
+            updatedAt: Date.now()
+          }, { merge: true });
+          updated += 1;
+        }
+        status.textContent = `Synced ${updated} result record(s)!`;
         status.className = "status ok";
         loadRecords();
       } catch (e) {
@@ -945,7 +1228,7 @@
     async function loadRecords() {
       const body = document.getElementById("recordsBody");
       body.innerHTML = "<tr><td colspan='10'>Loading...</td></tr>";
-      const snap = await getDocs(colRef);
+      const snap = await getDocs(resultsCol);
       const rows = [];
       snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
       rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -956,23 +1239,28 @@
       }
 
       window.__recordsMap = Object.fromEntries(rows.map(r => [r.id, r]));
-      body.innerHTML = rows.map(r => `
-        <tr>
-          <td>${r.session || ""}</td>
-          <td>${r.examType || "-"}</td>
-          <td>${r.className || ""}</td>
-          <td>${r.group || ""}</td>
-          <td>${r.roll || ""}</td>
-          <td>${r.regNo || "-"}</td>
-          <td class="text-left">${r.name || ""}</td>
-          <td>${r.grandTotal ?? 0}</td>
-          <td>${r.gpaFinal ?? "0.00"}</td>
-          <td>
-            <button class="btn btn-outline" onclick='editRecord("${r.id}")'>Edit</button>
-            <button class="btn btn-danger" onclick='deleteRecord("${r.id}")'>Del</button>
-          </td>
-        </tr>
-      `).join("");
+      body.innerHTML = rows.map(r => {
+        const st = window.__studentsMap?.[r.studentId || studentKey(r.className, r.group, r.roll)];
+        const displayName = st?.name || r.name || "";
+        const displayReg = st?.regNo || r.regNo || "-";
+        return `
+          <tr>
+            <td>${r.session || ""}</td>
+            <td>${r.examType || "-"}</td>
+            <td>${r.className || ""}</td>
+            <td>${r.group || ""}</td>
+            <td>${r.roll || ""}</td>
+            <td>${displayReg}</td>
+            <td class="text-left">${displayName}</td>
+            <td>${r.grandTotal ?? 0}</td>
+            <td>${r.gpaFinal ?? "0.00"}</td>
+            <td>
+              <button class="btn btn-outline" onclick='editRecord("${r.id}")'>Edit</button>
+              <button class="btn btn-danger" onclick='deleteRecord("${r.id}")'>Del</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     window.editRecord = function(id) {
@@ -983,6 +1271,7 @@
       document.getElementById("aExamType").value = r.examType || "";
       document.getElementById("aClass").value = r.className || "";
       populateGroupOptions("a", r.group || "");
+      refreshStudentPicker();
       document.getElementById("aRoll").value = r.roll || "";
       document.getElementById("aReg").value = r.regNo || "";
       document.getElementById("aName").value = r.name || "";
@@ -1002,6 +1291,7 @@
       body.innerHTML = "";
       (r.subjects || []).forEach(s => addSubjectRow(s.name, s.cq, s.mcq, s.prac, s.full, s.isAdd));
       recalcSubjectTotals();
+      switchAdminSubTab("marks");
       window.scrollTo({ top: document.getElementById("panelCard").offsetTop - 20, behavior: "smooth" });
     };
 
@@ -1039,7 +1329,7 @@
       status.className = "status";
 
       const q = query(
-        colRef,
+        resultsCol,
         where("session", "==", session),
         where("examType", "==", examType),
         where("className", "==", cls),
