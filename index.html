@@ -87,6 +87,20 @@
       gap: 14px;
     }
 
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .match-hint {
+      font-size: 0.78rem;
+      color: var(--primary);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
     label {
       display: block;
       font-size: 0.84rem;
@@ -103,11 +117,6 @@
       font-size: 0.92rem;
       background: #fff;
       color: var(--ink);
-    }
-
-    input[readonly] {
-      background: #f1f5f9;
-      color: #334155;
     }
 
     input[type="file"] {
@@ -544,7 +553,7 @@
             </div>
             <div>
               <label for="aClass">Class *</label>
-              <select id="aClass" onchange="populateGroupOptions('a'); refreshStudentPicker();">
+              <select id="aClass" onchange="populateGroupOptions('a'); refreshStudentPicker(); handleQuickStudentSearch();">
                 <option value="">Select Class</option>
                 <option value="Six">Six</option>
                 <option value="Seven">Seven</option>
@@ -555,9 +564,21 @@
             </div>
             <div>
               <label for="aGroup">Group *</label>
-              <select id="aGroup" onchange="refreshStudentPicker();">
+              <select id="aGroup" onchange="refreshStudentPicker(); handleQuickStudentSearch();">
                 <option value="">Select Class First</option>
               </select>
+            </div>
+            <div>
+              <label for="aStudentSearch">Quick Search (Roll / Name / Reg)</label>
+              <input
+                type="text"
+                id="aStudentSearch"
+                list="studentMatchesList"
+                placeholder="Type roll or name (e.g. 134)"
+                oninput="handleQuickStudentSearch()"
+              />
+              <datalist id="studentMatchesList"></datalist>
+              <div id="studentMatchHint" class="match-hint"></div>
             </div>
             <div>
               <label for="aStudentSelect">Select Stored Student (Auto-Fill)</label>
@@ -714,6 +735,17 @@
           <div id="studentStatus" class="status"></div>
 
           <h3 style="margin:24px 0 8px; color:var(--primary);">Stored Students</h3>
+          <div class="filter-bar">
+            <input type="text" id="stSearchInput" placeholder="Search by Roll, Name, or Reg No..." oninput="renderStudentsTable()" />
+            <select id="stFilterClass" onchange="renderStudentsTable()">
+              <option value="">All Classes</option>
+              <option value="Six">Six</option>
+              <option value="Seven">Seven</option>
+              <option value="Eight">Eight</option>
+              <option value="Nine">Nine</option>
+              <option value="Ten">Ten</option>
+            </select>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1022,13 +1054,29 @@
 
       window.__studentsMap = Object.fromEntries(studentsCache.map(s => [s.id, s]));
       refreshStudentPicker();
+      renderStudentsTable();
+    }
 
-      if (!studentsCache.length) {
-        body.innerHTML = "<tr><td colspan='9'>No students stored yet.</td></tr>";
+    window.renderStudentsTable = function() {
+      const body = document.getElementById("studentsBody");
+      const q = (document.getElementById("stSearchInput")?.value || "").trim().toLowerCase();
+      const clsFilter = document.getElementById("stFilterClass")?.value || "";
+
+      const filtered = studentsCache.filter(s => {
+        const clsOk = !clsFilter || s.className === clsFilter;
+        const textOk = !q ||
+          String(s.roll || "").toLowerCase().includes(q) ||
+          String(s.name || "").toLowerCase().includes(q) ||
+          String(s.regNo || "").toLowerCase().includes(q);
+        return clsOk && textOk;
+      });
+
+      if (!filtered.length) {
+        body.innerHTML = "<tr><td colspan='9'>No matching students.</td></tr>";
         return;
       }
 
-      body.innerHTML = studentsCache.map(s => `
+      body.innerHTML = filtered.map(s => `
         <tr>
           <td>${s.className || ""}</td>
           <td>${s.group || ""}</td>
@@ -1044,7 +1092,7 @@
           </td>
         </tr>
       `).join("");
-    }
+    };
 
     window.editStudent = function(id) {
       const s = window.__studentsMap?.[id];
@@ -1075,6 +1123,41 @@
       );
       sel.innerHTML = `<option value="">-- Choose Student (${filtered.length}) --</option>` +
         filtered.map(s => `<option value="${s.id}">Roll ${s.roll} — ${s.name} (${s.className})</option>`).join("");
+    };
+
+    window.handleQuickStudentSearch = function() {
+      const q = (document.getElementById("aStudentSearch")?.value || "").trim().toLowerCase();
+      const cls = document.getElementById("aClass").value;
+      const group = document.getElementById("aGroup").value;
+      const hint = document.getElementById("studentMatchHint");
+
+      const pool = studentsCache.filter(s =>
+        (!cls || s.className === cls) && (!group || s.group === group)
+      );
+
+      const matches = !q ? pool : pool.filter(s =>
+        String(s.roll || "").toLowerCase().includes(q) ||
+        String(s.name || "").toLowerCase().includes(q) ||
+        String(s.regNo || "").toLowerCase().includes(q)
+      );
+
+      const listEl = document.getElementById("studentMatchesList");
+      listEl.innerHTML = matches.slice(0, 30).map(s =>
+        `<option value="${s.roll} - ${s.name} (${s.className})"></option>`
+      ).join("");
+
+      const exact = matches.find(s =>
+        String(s.roll || "").toLowerCase() === q ||
+        `${s.roll} - ${s.name} (${s.className})`.toLowerCase() === q
+      ) || (matches.length === 1 && q ? matches[0] : null);
+
+      if (exact) {
+        document.getElementById("aStudentSelect").value = exact.id;
+        applySelectedStudent();
+        hint.textContent = `Matched: Roll ${exact.roll} — ${exact.name}`;
+      } else {
+        hint.textContent = q ? `${matches.length} match(es) found` : "";
+      }
     };
 
     window.applySelectedStudent = function() {
