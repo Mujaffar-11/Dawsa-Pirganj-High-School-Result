@@ -3,228 +3,453 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dawsa Pirganj High School — Academic Result & Transcript Portal</title>
+  <title>Dawsa Pirganj High School — Academic Transcript Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f4c81;
-      --primary-dark: #093256;
-      --accent: #198754;
-      --bg: #f3f6fa;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --teal-dark: #0f4c5c;
+      --teal-mid: #1b6b7a;
+      --teal-soft: #e6f3f5;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #94a3b8;
+      --bg: #eef3f5;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
     }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+
+    .topbar {
+      background: linear-gradient(135deg, #0b3948, #0f4c5c 55%, #1d7874);
       color: #fff;
-      padding: 24px 16px;
+      padding: 18px 16px;
       text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
     }
-    header h1 { margin: 0; font-size: 1.75rem; letter-spacing: 0.3px; }
-    header p { margin: 6px 0 0; opacity: 0.92; font-size: 0.95rem; }
-    .container { max-width: 1020px; margin: 24px auto; padding: 0 14px; }
-    .nav-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
+
+    .topbar h1 {
+      margin: 0;
+      font-family: 'Cinzel', 'Hind Siliguri', serif;
+      font-size: clamp(1.2rem, 3vw, 1.85rem);
     }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+
+    .topbar p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+
+    .container {
+      max-width: 1080px;
+      margin: 22px auto 48px;
+      padding: 0 14px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      flex-wrap: wrap;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+
+    .tab-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--teal-dark);
+      color: #fff;
+      border-color: var(--teal-dark);
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+
     input, select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid var(--border);
+      border: 1px solid #94a3b8;
       border-radius: 8px;
       font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
     }
-    button {
-      background: var(--primary);
-      color: #fff;
+
+    .btn {
       border: none;
-      padding: 10px 16px;
       border-radius: 8px;
-      cursor: pointer;
+      padding: 10px 16px;
       font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
     }
-    button.secondary { background: #4b5563; }
-    button.success { background: var(--accent); }
-    button.danger { background: #dc2626; }
-    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; font-size: 0.92rem; }
-    th { background: #eef2f7; }
-    .status { margin-top: 10px; font-size: 0.9rem; font-weight: 600; }
+
+    .btn-primary { background: var(--teal-dark); color: #fff; }
+    .btn-secondary { background: #334155; color: #fff; }
+    .btn-success { background: #0f766e; color: #fff; }
+    .btn-danger { background: #b91c1c; color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--teal-dark);
+      border: 1.5px solid var(--teal-dark);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .status { margin-top: 12px; font-size: 0.92rem; font-weight: 600; }
+    .ok { color: #0f766e; }
+    .err { color: #b91c1c; }
     .hidden { display: none !important; }
 
-    /* Transcript A4 Print Layout */
-    .transcript {
-      background: #fff;
-      border: 2px solid #111827;
-      padding: 28px;
-      border-radius: 6px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
     }
-    .t-header { text-align: center; border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 16px; }
-    .t-header h2 { margin: 0; font-size: 1.5rem; text-transform: uppercase; }
-    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; margin-bottom: 16px; font-size: 0.95rem; }
-    .summary-row { display: flex; justify-content: space-between; margin-top: 14px; font-weight: 700; font-size: 1rem; }
-    .sign-row { display: flex; justify-content: space-between; margin-top: 54px; font-size: 0.9rem; }
-    .sign-box { border-top: 1px solid #374151; width: 200px; text-align: center; padding-top: 6px; }
+
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    th {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .text-left { text-align: left !important; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+
+    .transcript-sheet {
+      background: #ffffff;
+      border: 2px solid var(--teal-dark);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .transcript-sheet::before {
+      content: "DPHS";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 7.5rem;
+      font-weight: 700;
+      color: rgba(15, 76, 92, 0.05);
+      pointer-events: none;
+      transform: rotate(-20deg);
+    }
+
+    .t-banner {
+      background: linear-gradient(90deg, #0f4c5c, #1d7874);
+      color: #fff;
+      padding: 14px 18px;
+      text-align: center;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .t-banner h2 {
+      margin: 0;
+      font-family: 'Cinzel', 'Hind Siliguri', serif;
+      font-size: 1.5rem;
+    }
+
+    .t-banner p { margin: 3px 0 0; font-size: 0.9rem; }
+
+    .t-top-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: start;
+    }
+
+    .info-table td {
+      text-align: left;
+      padding: 5px 8px;
+      font-size: 0.88rem;
+    }
+
+    .info-table td:first-child {
+      width: 38%;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+
+    .grade-table th, .grade-table td {
+      padding: 3px 6px;
+      font-size: 0.76rem;
+    }
+
+    .sub-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .t-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sign-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 54px;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .sign-box {
+      border-top: 1.5px solid #0f172a;
+      width: 220px;
+      text-align: center;
+      padding-top: 6px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .t-top-grid { grid-template-columns: 1fr; }
+    }
 
     @media print {
-      @page { size: A4 portrait; margin: 12mm; }
+      @page { size: A4 portrait; margin: 8mm; }
       body { background: #fff; }
-      header, .nav-tabs, .no-print { display: none !important; }
+      .topbar, .nav-tabs, #searchCard, #adminSection, .no-print { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
-      .card { border: none; box-shadow: none; padding: 0; }
-      .transcript { border: 2px solid #000; padding: 18px; }
+      .transcript-sheet { border-width: 1.5px; padding: 14px; page-break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="topbar">
     <h1>Dawsa Pirganj High School</h1>
-    <p>Official Academic Result Verification &amp; Transcript Portal</p>
+    <p>Official Academic Result &amp; Transcript Portal</p>
   </header>
 
-  <div class="container">
-    <div class="nav-tabs no-print">
-      <button class="tab-btn active" data-tab="searchTab">Result Search</button>
-      <button class="tab-btn" data-tab="adminTab">Admin Panel</button>
+  <main class="container">
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tabSearch" onclick="switchTab('search')">Result Search</button>
+      <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">Admin Panel</button>
     </div>
 
-    <!-- Student Result Search -->
-    <section id="searchTab" class="card">
-      <h2 style="margin-top:0;">Search Student Result</h2>
-      <form id="searchForm" class="grid">
-        <div>
-          <label for="searchSession">Session / Year</label>
-          <input id="searchSession" type="text" placeholder="e.g. 2025-2026" required />
+    <!-- SEARCH -->
+    <section id="searchSection">
+      <div class="card" id="searchCard">
+        <h2 style="margin-top:0; color:var(--teal-dark);">Search Academic Transcript</h2>
+        <div class="grid">
+          <div>
+            <label for="sSession">Session / Exam *</label>
+            <input type="text" id="sSession" placeholder="e.g. 2026 or Test 2026" />
+          </div>
+          <div>
+            <label for="sClass">Class *</label>
+            <select id="sClass" onchange="populateGroupOptions('s')">
+              <option value="">Select Class</option>
+              <option value="Six">Six</option>
+              <option value="Seven">Seven</option>
+              <option value="Eight">Eight</option>
+              <option value="Nine">Nine</option>
+              <option value="Ten">Ten</option>
+            </select>
+          </div>
+          <div>
+            <label for="sGroup">Group *</label>
+            <select id="sGroup">
+              <option value="">Select Class First</option>
+            </select>
+          </div>
+          <div>
+            <label for="sRoll">Roll No *</label>
+            <input type="text" id="sRoll" placeholder="e.g. 134" />
+          </div>
+          <div>
+            <label for="sReg">Registration No (Optional)</label>
+            <input type="text" id="sReg" placeholder="Optional" />
+          </div>
         </div>
-        <div>
-          <label for="searchRoll">Roll Number</label>
-          <input id="searchRoll" type="text" placeholder="e.g. 101" required />
+        <div class="actions">
+          <button class="btn btn-primary" onclick="searchResult()">Search Result</button>
+          <button class="btn btn-outline" onclick="resetSearch()">Reset</button>
         </div>
-        <div>
-          <label for="searchReg">Registration Number</label>
-          <input id="searchReg" type="text" placeholder="e.g. 2025112233" required />
-        </div>
-      </form>
-      <div class="actions">
-        <button type="submit" form="searchForm">Get Result</button>
+        <div id="searchStatus" class="status"></div>
       </div>
-      <div id="searchStatus" class="status"></div>
 
-      <div id="transcriptWrap" class="hidden" style="margin-top:20px;">
+      <div id="transcriptContainer" class="hidden">
         <div class="actions no-print" style="margin-bottom:12px;">
-          <button class="success" onclick="window.print()">Print / Save A4 Transcript</button>
+          <button class="btn btn-success" onclick="window.print()">Print / Save A4 Transcript</button>
         </div>
-        <div id="transcriptBox" class="transcript"></div>
+        <div class="transcript-sheet" id="transcriptSheet"></div>
       </div>
     </section>
 
-    <!-- Admin Panel -->
-    <section id="adminTab" class="card hidden">
-      <div id="loginBox">
-        <h2 style="margin-top:0;">Admin Login</h2>
-        <form id="loginForm" class="grid">
+    <!-- ADMIN -->
+    <section id="adminSection" class="hidden">
+      <div class="card" id="loginCard">
+        <h2 style="margin-top:0; color:var(--teal-dark);">Admin Login</h2>
+        <div class="grid">
           <div>
             <label for="adminEmail">Email</label>
-            <input id="adminEmail" type="email" required />
+            <input type="email" id="adminEmail" placeholder="mdmujaffarhossain6@gmail.com" />
           </div>
           <div>
-            <label for="adminPassword">Password</label>
-            <input id="adminPassword" type="password" required />
+            <label for="adminPass">Password</label>
+            <input type="password" id="adminPass" placeholder="Enter password" />
           </div>
-        </form>
+        </div>
         <div class="actions">
-          <button type="submit" form="loginForm">Sign In</button>
+          <button class="btn btn-primary" onclick="loginAdmin()">Login</button>
         </div>
         <div id="loginStatus" class="status"></div>
       </div>
 
-      <div id="dashboardBox" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <h2 style="margin:0;">Manage Results — Dawsa Pirganj High School</h2>
-          <button class="secondary" id="logoutBtn">Sign Out</button>
+      <div class="card hidden" id="panelCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0; color:var(--teal-dark);">Add / Update Student Result</h2>
+          <button class="btn btn-secondary" onclick="logoutAdmin()">Logout</button>
         </div>
 
-        <form id="resultForm" style="margin-top:16px;">
-          <div class="grid">
-            <div>
-              <label for="studentName">Student Name</label>
-              <input id="studentName" type="text" required />
-            </div>
-            <div>
-              <label for="session">Session / Year</label>
-              <input id="session" type="text" placeholder="2025-2026" required />
-            </div>
-            <div>
-              <label for="roll">Roll Number</label>
-              <input id="roll" type="text" required />
-            </div>
-            <div>
-              <label for="regNo">Registration Number</label>
-              <input id="regNo" type="text" required />
-            </div>
-            <div>
-              <label for="className">Class / Exam</label>
-              <input id="className" type="text" placeholder="SSC / Class 10" required />
-            </div>
-            <div>
-              <label for="groupName">Group</label>
-              <select id="groupName">
-                <option value="Science">Science</option>
-                <option value="Humanities">Humanities</option>
-                <option value="Business Studies">Business Studies</option>
-                <option value="General">General</option>
-              </select>
-            </div>
+        <div class="grid" style="margin-top:14px;">
+          <div>
+            <label for="aSession">Session / Exam *</label>
+            <input type="text" id="aSession" placeholder="e.g. 2026" />
           </div>
+          <div>
+            <label for="aExam">Examination Title</label>
+            <input type="text" id="aExam" placeholder="e.g. Annual Examination 2026" />
+          </div>
+          <div>
+            <label for="aClass">Class *</label>
+            <select id="aClass" onchange="populateGroupOptions('a')">
+              <option value="">Select Class</option>
+              <option value="Six">Six</option>
+              <option value="Seven">Seven</option>
+              <option value="Eight">Eight</option>
+              <option value="Nine">Nine</option>
+              <option value="Ten">Ten</option>
+            </select>
+          </div>
+          <div>
+            <label for="aGroup">Group *</label>
+            <select id="aGroup">
+              <option value="">Select Class First</option>
+            </select>
+          </div>
+          <div>
+            <label for="aRoll">Roll No *</label>
+            <input type="text" id="aRoll" placeholder="134" />
+          </div>
+          <div>
+            <label for="aReg">Registration No (Optional)</label>
+            <input type="text" id="aReg" placeholder="Optional" />
+          </div>
+          <div>
+            <label for="aName">Student Name *</label>
+            <input type="text" id="aName" placeholder="Full Name" />
+          </div>
+          <div>
+            <label for="aFather">Father's Name</label>
+            <input type="text" id="aFather" placeholder="Father's Name" />
+          </div>
+          <div>
+            <label for="aMother">Mother's Name</label>
+            <input type="text" id="aMother" placeholder="Mother's Name" />
+          </div>
+          <div>
+            <label for="aPubDate">Publication Date</label>
+            <input type="date" id="aPubDate" />
+          </div>
+        </div>
 
-          <h3 style="margin:18px 0 8px;">Subject Marks (0–100)</h3>
-          <div id="subjectsContainer" class="grid"></div>
-          <div class="actions">
-            <button type="button" class="secondary" id="addSubjectBtn">+ Add Subject</button>
-            <button type="submit" class="success">Save Result to Firestore</button>
-          </div>
-        </form>
+        <h3 style="margin:18px 0 6px; color:var(--teal-dark);">Subjects &amp; Marks (CQ + MCQ + Practical)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Name</th>
+                <th>CQ</th>
+                <th>MCQ</th>
+                <th>Practical</th>
+                <th>Full Marks</th>
+                <th>4th / Additional</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="subjectsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="addSubjectRow()">+ Add Subject</button>
+          <button class="btn btn-success" type="button" onclick="saveResult()">Save Result to Firestore</button>
+        </div>
         <div id="adminStatus" class="status"></div>
 
-        <h3 style="margin-top:24px;">Saved Records</h3>
-        <div style="overflow-x:auto;">
+        <h3 style="margin:26px 0 8px; color:var(--teal-dark);">Saved Records</h3>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Session</th>
+                <th>Class</th>
+                <th>Group</th>
                 <th>Roll</th>
                 <th>Reg No</th>
                 <th>Name</th>
+                <th>Total</th>
                 <th>GPA</th>
-                <th>Status</th>
-                <th>Action</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="recordsBody"></tbody>
@@ -232,18 +457,16 @@
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import {
-      getFirestore, collection, doc, setDoc, getDocs, deleteDoc, query, where
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
-    import {
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
-
-    const SCHOOL_NAME = "Dawsa Pirganj High School";
+    import {
+      getFirestore, collection, doc, setDoc, getDocs, deleteDoc, query, where
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCDqlL-o0J-4_Zp7dY5MABWZdJFN9SZ0CY",
@@ -256,219 +479,415 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
     const auth = getAuth(app);
+    const db = getFirestore(app);
+    const colRef = collection(db, "results");
+
+    const GROUP_MAP = {
+      Six: ["Group A", "Group B", "General"],
+      Seven: ["Group A", "Group B", "General"],
+      Eight: ["Group A", "Group B", "General"],
+      Nine: ["Science", "Humanities (Arts)", "Business Studies (Commerce)"],
+      Ten: ["Science", "Humanities (Arts)", "Business Studies (Commerce)"]
+    };
 
     const DEFAULT_SUBJECTS = [
-      "Bangla 1st Paper", "Bangla 2nd Paper", "English 1st Paper",
-      "English 2nd Paper", "Mathematics", "ICT"
+      "Bangla", "English", "Information & Communication Technology",
+      "Physics", "Chemistry", "Biology"
     ];
 
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("searchTab").classList.toggle("hidden", btn.dataset.tab !== "searchTab");
-        document.getElementById("adminTab").classList.toggle("hidden", btn.dataset.tab !== "adminTab");
+    window.populateGroupOptions = function(prefix, selectedValue = "") {
+      const cls = document.getElementById(`${prefix}Class`).value;
+      const sel = document.getElementById(`${prefix}Group`);
+      const list = GROUP_MAP[cls] || [];
+      sel.innerHTML = `<option value="">${list.length ? "Select Group" : "Select Class First"}</option>`;
+      list.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g;
+        opt.textContent = g;
+        if (g === selectedValue) opt.selected = true;
+        sel.appendChild(opt);
       });
-    });
+    };
 
-    function calcGrade(marks) {
-      const m = Number(marks);
-      if (m >= 80) return { gp: 5.0, letter: "A+" };
-      if (m >= 70) return { gp: 4.0, letter: "A" };
-      if (m >= 60) return { gp: 3.5, letter: "A-" };
-      if (m >= 50) return { gp: 3.0, letter: "B" };
-      if (m >= 40) return { gp: 2.0, letter: "C" };
-      if (m >= 33) return { gp: 1.0, letter: "D" };
-      return { gp: 0.0, letter: "F" };
+    function calcGrade(total, full = 100) {
+      const pct = (Number(total) / Number(full || 100)) * 100;
+      if (pct >= 80) return { gp: 5.0, lg: "A+" };
+      if (pct >= 70) return { gp: 4.0, lg: "A" };
+      if (pct >= 60) return { gp: 3.5, lg: "A-" };
+      if (pct >= 50) return { gp: 3.0, lg: "B" };
+      if (pct >= 40) return { gp: 2.0, lg: "C" };
+      if (pct >= 33) return { gp: 1.0, lg: "D" };
+      return { gp: 0.0, lg: "F" };
     }
 
-    const subjectsContainer = document.getElementById("subjectsContainer");
-    function addSubjectRow(name = "", marks = "") {
-      const div = document.createElement("div");
-      div.style.display = "flex";
-      div.style.gap = "6px";
-      div.innerHTML = `
-        <input type="text" class="sub-name" placeholder="Subject name" value="${name}" required />
-        <input type="number" class="sub-marks" min="0" max="100" placeholder="Marks" value="${marks}" style="max-width:95px;" required />
+    function normalizeKey(session, cls, group, roll) {
+      const clean = (v) => String(v || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      return `${clean(session)}__${clean(cls)}__${clean(group)}__${clean(roll)}`;
+    }
+
+    window.switchTab = function(tab) {
+      const isSearch = tab === "search";
+      document.getElementById("searchSection").classList.toggle("hidden", !isSearch);
+      document.getElementById("adminSection").classList.toggle("hidden", isSearch);
+      document.getElementById("tabSearch").classList.toggle("active", isSearch);
+      document.getElementById("tabAdmin").classList.toggle("active", !isSearch);
+    };
+
+    window.addSubjectRow = function(name = "", cq = 0, mcq = 0, prac = 0, full = 100, isAdd = false) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="sub-name" value="${name}" placeholder="Subject name" /></td>
+        <td><input type="number" class="sub-cq" value="${cq}" min="0" /></td>
+        <td><input type="number" class="sub-mcq" value="${mcq}" min="0" /></td>
+        <td><input type="number" class="sub-prac" value="${prac}" min="0" /></td>
+        <td><input type="number" class="sub-full" value="${full}" min="1" /></td>
+        <td style="text-align:center;"><input type="checkbox" class="sub-add" ${isAdd ? "checked" : ""} /></td>
+        <td><button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">Remove</button></td>
       `;
-      subjectsContainer.appendChild(div);
-    }
-    DEFAULT_SUBJECTS.forEach(s => addSubjectRow(s, ""));
-    document.getElementById("addSubjectBtn").addEventListener("click", () => addSubjectRow());
+      document.getElementById("subjectsBody").appendChild(tr);
+    };
 
-    function renderTranscript(data) {
-      const rowsHtml = data.subjects.map(s => `
-        <tr>
-          <td>${s.name}</td>
-          <td>${s.marks}</td>
-          <td>${s.letter}</td>
-          <td>${s.gp.toFixed(2)}</td>
-        </tr>
-      `).join("");
-
-      document.getElementById("transcriptBox").innerHTML = `
-        <div class="t-header">
-          <h2>${SCHOOL_NAME}</h2>
-          <div>Academic Transcript / Mark Sheet</div>
-        </div>
-        <div class="meta-grid">
-          <div><strong>Student Name:</strong> ${data.studentName}</div>
-          <div><strong>Session:</strong> ${data.session}</div>
-          <div><strong>Roll No:</strong> ${data.roll}</div>
-          <div><strong>Registration No:</strong> ${data.regNo}</div>
-          <div><strong>Class / Exam:</strong> ${data.className}</div>
-          <div><strong>Group:</strong> ${data.groupName}</div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Subject</th>
-              <th>Marks</th>
-              <th>Grade</th>
-              <th>Grade Point</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-        <div class="summary-row">
-          <div>Result: ${data.status}</div>
-          <div>GPA: ${data.gpa.toFixed(2)}</div>
-        </div>
-        <div class="sign-row">
-          <div class="sign-box">Class Teacher</div>
-          <div class="sign-box">Head Teacher, ${SCHOOL_NAME}</div>
-        </div>
-      `;
-      document.getElementById("transcriptWrap").classList.remove("hidden");
+    function resetSubjectRows() {
+      const body = document.getElementById("subjectsBody");
+      body.innerHTML = "";
+      DEFAULT_SUBJECTS.forEach(s => addSubjectRow(s, 0, 0, 0, 100, false));
     }
 
-    // Search
-    document.getElementById("searchForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("searchStatus");
-      statusEl.textContent = "Searching...";
-      document.getElementById("transcriptWrap").classList.add("hidden");
-
-      const session = document.getElementById("searchSession").value.trim();
-      const roll = document.getElementById("searchRoll").value.trim();
-      const regNo = document.getElementById("searchReg").value.trim();
-
-      try {
-        const q = query(
-          collection(db, "results"),
-          where("session", "==", session),
-          where("roll", "==", roll),
-          where("regNo", "==", regNo)
-        );
-        const snap = await getDocs(q);
-        if (snap.empty) {
-          statusEl.textContent = "No result found for the given details.";
-          return;
-        }
-        statusEl.textContent = "";
-        renderTranscript(snap.docs[0].data());
-      } catch (err) {
-        statusEl.textContent = "Error: " + err.message;
-      }
-    });
-
-    // Auth
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    window.loginAdmin = async function() {
       const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPassword").value;
-      const statusEl = document.getElementById("loginStatus");
-      statusEl.textContent = "Signing in...";
+      const pass = document.getElementById("adminPass").value;
+      const status = document.getElementById("loginStatus");
+      status.textContent = "Signing in...";
+      status.className = "status";
       try {
         await signInWithEmailAndPassword(auth, email, pass);
-        statusEl.textContent = "";
-      } catch (err) {
-        statusEl.textContent = "Login failed: " + err.message;
+        status.textContent = "";
+      } catch (e) {
+        status.textContent = e.message;
+        status.className = "status err";
       }
-    });
+    };
 
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+    window.logoutAdmin = async function() {
+      await signOut(auth);
+    };
 
     onAuthStateChanged(auth, (user) => {
-      document.getElementById("loginBox").classList.toggle("hidden", !!user);
-      document.getElementById("dashboardBox").classList.toggle("hidden", !user);
-      if (user) loadRecords();
-    });
-
-    // Save result
-    document.getElementById("resultForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("adminStatus");
-      statusEl.textContent = "Saving...";
-
-      const names = [...document.querySelectorAll(".sub-name")].map(i => i.value.trim());
-      const marksList = [...document.querySelectorAll(".sub-marks")].map(i => Number(i.value));
-
-      let totalGp = 0;
-      let failed = false;
-      const subjects = names.map((name, idx) => {
-        const marks = marksList[idx];
-        const g = calcGrade(marks);
-        if (g.gp === 0) failed = true;
-        totalGp += g.gp;
-        return { name, marks, letter: g.letter, gp: g.gp };
-      });
-
-      const gpa = failed ? 0 : totalGp / subjects.length;
-      const record = {
-        schoolName: SCHOOL_NAME,
-        studentName: document.getElementById("studentName").value.trim(),
-        session: document.getElementById("session").value.trim(),
-        roll: document.getElementById("roll").value.trim(),
-        regNo: document.getElementById("regNo").value.trim(),
-        className: document.getElementById("className").value.trim(),
-        groupName: document.getElementById("groupName").value,
-        subjects,
-        gpa: Number(gpa.toFixed(2)),
-        status: failed ? "FAILED" : "PASSED"
-      };
-
-      const docId = `${record.session}_${record.roll}_${record.regNo}`.replace(/[^a-zA-Z0-9_-]/g, "_");
-      try {
-        await setDoc(doc(db, "results", docId), record);
-        statusEl.textContent = "Saved successfully!";
+      const loggedIn = Boolean(user);
+      document.getElementById("loginCard").classList.toggle("hidden", loggedIn);
+      document.getElementById("panelCard").classList.toggle("hidden", !loggedIn);
+      if (loggedIn) {
+        if (!document.getElementById("subjectsBody").children.length) resetSubjectRows();
         loadRecords();
-      } catch (err) {
-        statusEl.textContent = "Save failed: " + err.message;
       }
     });
 
-    async function loadRecords() {
-      const tbody = document.getElementById("recordsBody");
-      tbody.innerHTML = "<tr><td colspan='7'>Loading...</td></tr>";
-      const snap = await getDocs(collection(db, "results"));
-      if (snap.empty) {
-        tbody.innerHTML = "<tr><td colspan='7'>No records yet.</td></tr>";
+    window.saveResult = async function() {
+      const session = document.getElementById("aSession").value.trim();
+      const examTitle = document.getElementById("aExam").value.trim() || `Examination ${session}`;
+      const cls = document.getElementById("aClass").value;
+      const group = document.getElementById("aGroup").value;
+      const roll = document.getElementById("aRoll").value.trim();
+      const regNo = document.getElementById("aReg").value.trim();
+      const name = document.getElementById("aName").value.trim();
+      const father = document.getElementById("aFather").value.trim();
+      const mother = document.getElementById("aMother").value.trim();
+      const pubDate = document.getElementById("aPubDate").value || new Date().toISOString().slice(0, 10);
+      const status = document.getElementById("adminStatus");
+
+      if (!session || !cls || !group || !roll || !name) {
+        status.textContent = "Session, Class, Group, Roll, and Name are required.";
+        status.className = "status err";
         return;
       }
-      tbody.innerHTML = "";
-      snap.forEach(d => {
-        const r = d.data();
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${r.session}</td>
-          <td>${r.roll}</td>
-          <td>${r.regNo}</td>
-          <td>${r.studentName}</td>
-          <td>${Number(r.gpa).toFixed(2)}</td>
-          <td>${r.status}</td>
-          <td><button class="danger" data-id="${d.id}">Delete</button></td>
-        `;
-        tr.querySelector("button").addEventListener("click", async () => {
-          await deleteDoc(doc(db, "results", d.id));
-          loadRecords();
-        });
-        tbody.appendChild(tr);
+
+      const subjects = [];
+      let mainGpSum = 0, mainCount = 0, addBonus = 0, grandTotal = 0, hasFail = false;
+
+      document.querySelectorAll("#subjectsBody tr").forEach(tr => {
+        const subName = tr.querySelector(".sub-name").value.trim();
+        if (!subName) return;
+        const cq = Number(tr.querySelector(".sub-cq").value || 0);
+        const mcq = Number(tr.querySelector(".sub-mcq").value || 0);
+        const prac = Number(tr.querySelector(".sub-prac").value || 0);
+        const full = Number(tr.querySelector(".sub-full").value || 100);
+        const isAdd = tr.querySelector(".sub-add").checked;
+        const total = cq + mcq + prac;
+        const { gp, lg } = calcGrade(total, full);
+
+        grandTotal += total;
+        if (isAdd) {
+          addBonus += Math.max(0, gp - 2);
+        } else {
+          mainCount += 1;
+          mainGpSum += gp;
+          if (gp === 0) hasFail = true;
+        }
+        subjects.push({ name: subName, cq, mcq, prac, total, full, gp, lg, isAdd });
       });
+
+      if (!subjects.length || !mainCount) {
+        status.textContent = "Please add at least one main subject with marks.";
+        status.className = "status err";
+        return;
+      }
+
+      const gpaWithoutAdd = hasFail ? 0 : mainGpSum / mainCount;
+      const gpaFinal = hasFail ? "0.00" : Math.min(5.0, (mainGpSum + addBonus) / mainCount).toFixed(2);
+      const resultStatus = hasFail ? "Fail" : "Pass";
+
+      const docId = normalizeKey(session, cls, group, roll);
+      const payload = {
+        session, examTitle, className: cls, group, roll, regNo,
+        name, father, mother, pubDate, subjects,
+        grandTotal,
+        gpaWithoutAdd: gpaWithoutAdd.toFixed(2),
+        gpaFinal,
+        resultStatus,
+        updatedAt: Date.now()
+      };
+
+      try {
+        status.textContent = "Saving...";
+        status.className = "status";
+        await setDoc(doc(db, "results", docId), payload);
+        status.textContent = "Saved successfully!";
+        status.className = "status ok";
+        loadRecords();
+      } catch (e) {
+        status.textContent = e.message;
+        status.className = "status err";
+      }
+    };
+
+    async function loadRecords() {
+      const body = document.getElementById("recordsBody");
+      body.innerHTML = "<tr><td colspan='9'>Loading...</td></tr>";
+      const snap = await getDocs(colRef);
+      const rows = [];
+      snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+      rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      if (!rows.length) {
+        body.innerHTML = "<tr><td colspan='9'>No records found.</td></tr>";
+        return;
+      }
+
+      window.__recordsMap = Object.fromEntries(rows.map(r => [r.id, r]));
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.session || ""}</td>
+          <td>${r.className || ""}</td>
+          <td>${r.group || ""}</td>
+          <td>${r.roll || ""}</td>
+          <td>${r.regNo || "-"}</td>
+          <td class="text-left">${r.name || ""}</td>
+          <td>${r.grandTotal ?? ""}</td>
+          <td>${r.gpaFinal ?? ""}</td>
+          <td>
+            <button class="btn btn-outline" onclick='editRecord("${r.id}")'>Edit</button>
+            <button class="btn btn-danger" onclick='deleteRecord("${r.id}")'>Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.editRecord = function(id) {
+      const r = window.__recordsMap?.[id];
+      if (!r) return;
+      document.getElementById("aSession").value = r.session || "";
+      document.getElementById("aExam").value = r.examTitle || "";
+      document.getElementById("aClass").value = r.className || "";
+      populateGroupOptions("a", r.group || "");
+      document.getElementById("aRoll").value = r.roll || "";
+      document.getElementById("aReg").value = r.regNo || "";
+      document.getElementById("aName").value = r.name || "";
+      document.getElementById("aFather").value = r.father || "";
+      document.getElementById("aMother").value = r.mother || "";
+      document.getElementById("aPubDate").value = r.pubDate || "";
+
+      const body = document.getElementById("subjectsBody");
+      body.innerHTML = "";
+      (r.subjects || []).forEach(s => addSubjectRow(s.name, s.cq, s.mcq, s.prac, s.full, s.isAdd));
+      window.scrollTo({ top: document.getElementById("panelCard").offsetTop - 20, behavior: "smooth" });
+    };
+
+    window.deleteRecord = async function(id) {
+      if (!confirm("Delete this result?")) return;
+      await deleteDoc(doc(db, "results", id));
+      loadRecords();
+    };
+
+    window.resetSearch = function() {
+      ["sSession", "sClass", "sGroup", "sRoll", "sReg"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      populateGroupOptions("s");
+      document.getElementById("searchStatus").textContent = "";
+      document.getElementById("transcriptContainer").classList.add("hidden");
+    };
+
+    window.searchResult = async function() {
+      const session = document.getElementById("sSession").value.trim();
+      const cls = document.getElementById("sClass").value;
+      const group = document.getElementById("sGroup").value;
+      const roll = document.getElementById("sRoll").value.trim();
+      const regNo = document.getElementById("sReg").value.trim();
+      const status = document.getElementById("searchStatus");
+
+      if (!session || !cls || !group || !roll) {
+        status.textContent = "Please select Session, Class, Group, and Roll No.";
+        status.className = "status err";
+        return;
+      }
+
+      status.textContent = "Searching...";
+      status.className = "status";
+
+      const q = query(
+        colRef,
+        where("session", "==", session),
+        where("className", "==", cls),
+        where("group", "==", group),
+        where("roll", "==", roll)
+      );
+      const snap = await getDocs(q);
+      const matches = [];
+      snap.forEach(d => {
+        const data = d.data();
+        const regOk = !regNo || String(data.regNo || "").trim() === regNo;
+        if (regOk) matches.push(data);
+      });
+
+      if (!matches.length) {
+        document.getElementById("transcriptContainer").classList.add("hidden");
+        status.textContent = "No matching result found.";
+        status.className = "status err";
+        return;
+      }
+
+      status.textContent = "";
+      renderTranscript(matches[0]);
+    };
+
+    function renderTranscript(r) {
+      const mainSubs = (r.subjects || []).filter(s => !s.isAdd);
+      const addSubs = (r.subjects || []).filter(s => s.isAdd);
+      const allSubs = [...mainSubs, ...addSubs];
+      const midIndex = Math.floor(mainSubs.length / 2);
+
+      const rowsHtml = allSubs.map((s, idx) => {
+        const isAddRow = Boolean(s.isAdd);
+        let gpaWithoutCol = "";
+        let gpaFinalCol = "";
+
+        if (!isAddRow && idx === midIndex) {
+          gpaWithoutCol = `<td rowspan="${Math.max(1, mainSubs.length)}">${r.gpaWithoutAdd ?? ""}</td>`;
+        }
+        if (idx === Math.floor(allSubs.length / 2)) {
+          gpaFinalCol = `<td rowspan="${Math.max(1, allSubs.length)}"><strong>${r.gpaFinal ?? ""}</strong></td>`;
+        }
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td class="text-left">
+              ${s.name}
+              ${isAddRow ? '<span class="sub-badge">Additional</span>' : ''}
+            </td>
+            <td>${s.cq ?? 0}</td>
+            <td>${s.mcq ?? 0}</td>
+            <td>${s.prac ?? 0}</td>
+            <td><strong>${s.total ?? 0}</strong></td>
+            <td>${s.lg ?? ""}</td>
+            <td>${Number(s.gp ?? 0).toFixed(2)}</td>
+            ${gpaWithoutCol}
+            ${gpaFinalCol}
+          </tr>
+        `;
+      }).join("");
+
+      const downloadDate = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("transcriptSheet").innerHTML = `
+        <div class="t-banner">
+          <h2>Dawsa Pirganj High School</h2>
+          <p>Academic Transcript — ${r.examTitle || r.session || ""}</p>
+        </div>
+
+        <div class="t-top-grid">
+          <table class="info-table">
+            <tr><td>Name of the Student</td><td>: <strong>${r.name || "-"}</strong></td></tr>
+            <tr><td>Father's Name</td><td>: ${r.father || "-"}</td></tr>
+            <tr><td>Mother's Name</td><td>: ${r.mother || "-"}</td></tr>
+            <tr><td>Class &amp; Session</td><td>: ${r.className || "-"} (${r.session || "-"})</td></tr>
+            <tr><td>Roll No</td><td>: ${r.roll || "-"}</td></tr>
+            <tr><td>Registration No</td><td>: ${r.regNo || "N/A"}</td></tr>
+            <tr><td>Group</td><td>: ${r.group || "-"}</td></tr>
+            <tr><td>Result</td><td>: <strong>${r.resultStatus || "-"}</strong></td></tr>
+          </table>
+
+          <table class="grade-table">
+            <thead>
+              <tr><th>Letter Grade</th><th>Class Interval</th><th>Grade Point</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A+</td><td>80–100</td><td>5.00</td></tr>
+              <tr><td>A</td><td>70–79</td><td>4.00</td></tr>
+              <tr><td>A-</td><td>60–69</td><td>3.50</td></tr>
+              <tr><td>B</td><td>50–59</td><td>3.00</td></tr>
+              <tr><td>C</td><td>40–49</td><td>2.00</td></tr>
+              <tr><td>D</td><td>33–39</td><td>1.00</td></tr>
+              <tr><td>F</td><td>0–32</td><td>0.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SL No.</th>
+                <th>Name Of Subjects</th>
+                <th>CQ</th>
+                <th>MCQ</th>
+                <th>Prac</th>
+                <th>Total</th>
+                <th>Letter Grade</th>
+                <th>Grade Point</th>
+                <th>GPA (without additional)</th>
+                <th>GPA</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr>
+                <td colspan="5" style="text-align:right; font-weight:700; background:#f8fafc;">Grand Total Marks</td>
+                <td><strong>${r.grandTotal ?? 0}</strong></td>
+                <td colspan="4" style="text-align:left; font-weight:600; background:#f8fafc;">
+                  Final GPA: ${r.gpaFinal ?? "0.00"} &nbsp;|&nbsp; Status: ${r.resultStatus ?? ""}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="t-footer-meta">
+          <div>Publication Date of Result: <strong>${r.pubDate || "-"}</strong></div>
+          <div>Download Date: <strong>${downloadDate}</strong></div>
+        </div>
+
+        <div class="sign-row">
+          <div class="sign-box">Class Teacher / Examiner</div>
+          <div class="sign-box">Head Teacher</div>
+        </div>
+      `;
+
+      document.getElementById("transcriptContainer").classList.remove("hidden");
+      document.getElementById("transcriptContainer").scrollIntoView({ behavior: "smooth" });
     }
   </script>
 </body>
 </html>
+ 
